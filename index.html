@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Portfolio professionnel de Junior NGOKANA, étudiant en BTS SIO option SISR au CFA Ingetis Paris — Épreuve E5, Projets Systèmes & Réseaux, Expériences et Veille." />
+    <title>Junior NGOKANA — Portfolio BTS SIO SISR | Épreuve E5</title>
+
+    <!-- Google Fonts : identité typographique conservée -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fira+Code:wght@300;400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Feuille de style principale -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- EmailJS SDK (formulaire de contact) -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+</head>
+
+<body>
+    <!-- Lien d'évitement pour l'accessibilité clavier -->
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    <!-- Loader au démarrage -->
+    <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Chargement du portfolio">
+        <div class="loader-terminal">
+            <span class="loader-prompt">root@ngokana:~$</span>
+            <span class="loader-command">init portfolio --e5</span>
+            <span class="loader-bar"><span class="loader-bar-fill"></span></span>
+        </div>
+    </div>
+
+    <!-- Halo curseur (bureau uniquement) -->
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+    <!-- Fond animé Canvas (grille + particules) -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- =================== NAVBAR FIXE =================== -->
+    <header>
+        <nav id="navbar" aria-label="Navigation principale">
+            <a href="#accueil" class="nav-logo" aria-label="Retour à l'accueil">
+                GHOSTINLAN<span>.</span>CYBER
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil" data-section="accueil" class="active">Accueil</a></li>
+                <li><a href="#experiences" data-section="experiences">Expériences</a></li>
+                <li><a href="#competences" data-section="competences">Compétences</a></li>
+                <li><a href="#projets" data-section="projets">Projets</a></li>
+                <li><a href="#e5" data-section="e5">E5</a></li>
+                <li><a href="#veille" data-section="veille">Veille</a></li>
+                <li><a href="#contact" data-section="contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <!-- Bouton thème clair / sombre -->
+                <button type="button" class="theme-toggle" id="themeToggle"
+                    aria-label="Basculer entre le mode sombre et le mode clair" title="Changer de thème">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
+                        <circle cx="12" cy="12" r="5" />
+                        <path
+                            d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+
+                <!-- Bouton menu mobile -->
+                <button type="button" class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu de navigation"
+                    aria-expanded="false" aria-controls="navLinks">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- =================== 1. ACCUEIL =================== -->
+        <section id="accueil" class="section-hero">
+            <div class="hero-layout">
+                <div class="hero-inner">
+                    <div class="terminal-tag reveal">
+                        <span aria-hidden="true">root@portfolio:~$ whoami</span><span class="cursor"
+                            aria-hidden="true"></span>
+                    </div>
+
+                    <h1 class="hero-name reveal reveal-delay-1">
+                        JUNIOR <span class="accent">NGOKANA</span>
+                    </h1>
+
+                    <p class="hero-title reveal reveal-delay-2">
+                        Étudiant BTS SIO SISR · Support E5
+                    </p>
+
+                    <p class="hero-desc reveal reveal-delay-3">
+                        Étudiant en formation initiale au <strong>CFA Ingetis Paris</strong>, je prépare le BTS SIO
+                        option <strong>SISR</strong>.
+                        Mon objectif professionnel est de devenir <strong>Administrateur Systèmes et Réseaux</strong>,
+                        puis d'évoluer vers la <strong>cybersécurité</strong>.
+                    </p>
+
+                    <div class="hero-buttons reveal reveal-delay-4">
+                        <a href="#projets" class="btn btn-red">
+                            <span>Voir mes projets</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                        <!-- [À COMPLÉTER] Vérifier que le fichier Curriculum Vitae.pdf (ou assets/docs/cv.pdf) est présent dans le dossier -->
+                        <a href="Curriculum Vitae.pdf" download="CV_Junior_NGOKANA.pdf" class="btn btn-solid"
+                            id="heroCvLink">
+                            <span aria-hidden="true">↓</span>
+                            <span>Télécharger CV</span>
+                        </a>
+                        <a href="#contact" class="btn">
+                            <span>Me contacter</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-badges reveal reveal-delay-4">
+                        <span class="badge">BTS SIO SISR</span>
+                        <span class="badge">Systèmes &amp; Réseaux</span>
+                        <span class="badge">Objectif Cybersécurité</span>
+                    </div>
+                </div>
+
+                <!-- Carte terminale synthétique pour le jury (parallaxe légère) -->
+                <aside class="hero-panel reveal reveal-delay-3" data-parallax="0.04" aria-label="Résumé du profil">
+                    <div class="panel-header">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-yellow"></span>
+                        <span class="dot dot-cyan"></span>
+                        <span class="panel-title">profil_candidat.sys</span>
+                    </div>
+                    <dl class="panel-specs">
+                        <div>
+                            <dt>Candidat</dt>
+                            <dd>Junior NGOKANA</dd>
+                        </div>
+                        <div>
+                            <dt>Épreuve</dt>
+                            <dd>BTS SIO — Option SISR (E5)</dd>
+                        </div>
+                        <div>
+                            <dt>Établissement</dt>
+                            <dd>CFA Ingetis Paris</dd>
+                        </div>
+                        <div>
+                            <dt>Statut</dt>
+                            <dd>Formation initiale</dd>
+                        </div>
+                        <div>
+                            <dt>Cible pro</dt>
+                            <dd>Admin Sys &amp; Réseaux → Cybersécurité</dd>
+                        </div>
+                    </dl>
+                </aside>
+            </div>
+            <div class="hero-glow" data-parallax="-0.06" aria-hidden="true"></div>
+
+            <!-- Sous-section : À propos de moi -->
+            <div class="about-block reveal">
+                <div class="subsection-head">
+                    <p class="section-label">// a-propos</p>
+                    <h2 class="subsection-title">À propos de <span>moi</span></h2>
+                </div>
+
+                <div class="about-grid">
+                    <!-- Informations personnelles & présentation -->
+                    <div class="about-details">
+                        <dl class="info-list">
+                            <div class="info-item">
+                                <dt>Nom</dt>
+                                <dd>Junior NGOKANA</dd>
+                            </div>
+                            <div class="info-item">
+                                <dt>Date de naissance</dt>
+                                <dd>27 janvier 2005</dd>
+                            </div>
+                            <div class="info-item">
+                                <dt>Formation</dt>
+                                <dd>BTS SIO SISR (Services Informatiques aux Organisations, option Solutions
+                                    d'Infrastructure, Systèmes et Réseaux)</dd>
+                            </div>
+                            <div class="info-item">
+                                <dt>Établissement</dt>
+                                <dd>CFA Ingetis Paris</dd>
+                            </div>
+                            <div class="info-item">
+                                <dt>Statut</dt>
+                                <dd>Étudiant en formation initiale</dd>
+                            </div>
+                            <div class="info-item">
+                                <dt>Objectif professionnel</dt>
+                                <dd>Devenir Administrateur Systèmes et Réseaux, puis évoluer vers la cybersécurité</dd>
+                            </div>
+                        </dl>
+
+                        <div class="about-extras">
+                            <div class="extra-box">
+                                <h3>Qualités personnelles</h3>
+                                <p>Rigueur, sens de l'écoute, esprit d'analyse.</p>
+                            </div>
+                            <div class="extra-box">
+                                <h3>Centres d'intérêt IT</h3>
+                                <p>Administration Système, Réseaux, virtualisation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sous-sections : CFA Ingetis & Présentation du BTS -->
+            <div class="context-cards reveal">
+                <!-- Présentation du CFA Ingetis -->
+                <article class="context-card">
+                    <div class="context-tag">// etablissement</div>
+                    <h2 class="context-title">CFA Ingetis Paris</h2>
+                    <p class="context-address">62 rue Gay-Lussac, 75005 Paris</p>
+                    <div class="context-body">
+                        <p>
+                            <strong>Formations proposées :</strong> Le CFA Ingetis Paris propose plusieurs formations en
+                            informatique, allant du niveau Bac +2 à Bac +5.
+                        </p>
+                        <p>
+                            <strong>Rôle dans mon parcours :</strong> En tant qu'étudiant en formation initiale au sein
+                            du CFA Ingetis, j'y acquiers les bases théoriques et pratiques en administration systèmes,
+                            réseaux et gestion de projets nécessaires à l'épreuve E5.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Présentation du BTS SIO SISR -->
+                <article class="context-card context-card-accent">
+                    <div class="context-tag">// diplome-rncp</div>
+                    <h2 class="context-title">BTS SIO — Option SISR</h2>
+                    <p class="context-address">Services Informatiques aux Organisations · Solutions d'Infrastructure,
+                        Systèmes et Réseaux</p>
+                    <dl class="rncp-meta">
+                        <div>
+                            <dt>Niveau</dt>
+                            <dd>Niveau 5</dd>
+                        </div>
+                        <div>
+                            <dt>Code NSF</dt>
+                            <dd>326</dd>
+                        </div>
+                        <div>
+                            <dt>Fiche RNCP</dt>
+                            <dd>RNCP 40792</dd>
+                        </div>
+                        <div>
+                            <dt>Échéance</dt>
+                            <dd>31/08/2028</dd>
+                        </div>
+                    </dl>
+                    <p class="context-certifier">
+                        <strong>Certificateur :</strong> Ministère de l'Enseignement Supérieur et de la Recherche
+                    </p>
+                    <a href="https://www.francecompetences.fr/recherche/rncp/40792/" target="_blank"
+                        rel="noopener noreferrer" class="btn btn-cyan-outline">
+                        <span>Consulter la fiche RNCP</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <!-- =================== 2. EXPÉRIENCES PROFESSIONNELLES =================== -->
+        <section id="experiences">
+            <p class="section-label reveal">// experiences</p>
+            <h2 class="section-title reveal reveal-delay-1">Expériences <span>Professionnelles</span></h2>
+            <div class="divider reveal reveal-delay-2"></div>
+            <p class="section-intro reveal reveal-delay-2">
+                Stages réalisés durant ma formation en BTS SIO SISR, orientés support informatique, administration des
+                identités et sécurisation réseau.
+            </p>
+
+            <div class="timeline" id="experiencesTimeline">
+                <!-- Généré dynamiquement depuis js/data.js -->
+            </div>
+        </section>
+
+        <!-- =================== 3. COMPÉTENCES =================== -->
+        <section id="competences">
+            <p class="section-label reveal">// competences</p>
+            <h2 class="section-title reveal reveal-delay-1">Mes <span>Compétences</span></h2>
+            <div class="divider reveal reveal-delay-2"></div>
+            <p class="section-intro reveal reveal-delay-2">
+                Socle technique développé en formation et en stage autour des systèmes, des réseaux, de la cybersécurité
+                et du support utilisateurs.
+            </p>
+
+            <div class="skills-grid" id="skillsGrid">
+                <!-- Généré dynamiquement depuis js/data.js -->
+            </div>
+        </section>
+
+        <!-- =================== 4. PROJET PRINCIPAL (SECTION PRIORITAIRE) =================== -->
+        <section id="projets">
+            <p class="section-label reveal">// projet-principal</p>
+            <h2 class="section-title reveal reveal-delay-1">Projet <span>Principal</span></h2>
+            <div class="divider reveal reveal-delay-2"></div>
+            <p class="section-intro reveal reveal-delay-2">
+                Réalisation centrale présentée pour l'épreuve E5 : conception d'une infrastructure Windows Server 2022 Active Directory (DNS, DHCP, OU, GPO) avec segmentation en trois VLAN et routage sécurisé.
+            </p>
+
+            <!-- Conteneur extensible : affiche la grande carte Hero du Projet principal (et toute future fiche ajoutée dans js/data.js) -->
+            <div class="projects-showcase" id="projectsGrid">
+                <!-- Généré dynamiquement depuis js/data.js -->
+            </div>
+        </section>
+
+        <!-- =================== 5. ÉPREUVE E5 =================== -->
+        <section id="e5">
+            <p class="section-label reveal">// epreuve-e5</p>
+            <h2 class="section-title reveal reveal-delay-1">Épreuve <span>E5</span></h2>
+            <div class="divider reveal reveal-delay-2"></div>
+            <p class="section-intro reveal reveal-delay-2">
+                Tableau de synthèse et situations professionnelles Réseau et Système directement adossées au Projet
+                principal, avec accès aux fiches détaillées et documents PDF.
+            </p>
+
+            <div class="e5-grid" id="e5Grid">
+                <!-- Généré dynamiquement depuis js/data.js -->
+            </div>
+
+            <!-- Tableau de synthèse E5 généré depuis le portfolio -->
+            <div class="e5-tableau-wrap reveal" id="e5TableauWrap">
+                <div class="e5-tableau-head">
+                    <div>
+                        <p class="section-label">// tableau-de-synthese · bts-sio-sisr</p>
+                        <h3 class="subsection-title-sm" id="e5TableauTitle">Tableau de synthèse des réalisations professionnelles</h3>
+                    </div>
+                    <button type="button" class="btn btn-cyan-outline btn-sm" id="e5PrintBtn">
+                        <span>Imprimer / PDF</span>
+                        <span aria-hidden="true">⎙</span>
+                    </button>
+                </div>
+                <div class="e5-official-meta" id="e5TableauMeta">
+                    <!-- Généré dynamiquement depuis js/data.js -->
+                </div>
+                <div class="table-responsive">
+                    <table class="e5-tableau" id="e5Tableau" aria-labelledby="e5TableauTitle">
+                        <!-- Généré dynamiquement depuis js/data.js -->
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== 6. VEILLE TECHNOLOGIQUE =================== -->
+        <section id="veille">
+            <p class="section-label reveal">// veille-technologique</p>
+            <h2 class="section-title reveal reveal-delay-1">Veille <span>Technologique</span></h2>
+            <div class="divider reveal reveal-delay-2"></div>
+            <p class="section-intro reveal reveal-delay-2">
+                Suivi continu des évolutions IT à travers 2 axes thématiques prioritaires, synthétisés sous forme de
+                fiches d'analyse et d'une frise méthodologique.
+            </p>
+
+            <!-- Cartes thématiques -->
+            <div class="veille-grid" id="veilleGrid">
+                <!-- Généré dynamiquement depuis js/data.js -->
+            </div>
+
+            <!-- Timeline de veille -->
+            <div class="veille-timeline-wrap reveal">
+                <h3 class="subsection-title-sm">Démarche &amp; chronologie de veille</h3>
+                <div class="veille-timeline" id="veilleTimeline">
+                    <!-- Généré dynamiquement depuis js/data.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== 7. CONTACT =================== -->
+        <section id="contact">
+            <p class="section-label reveal">// contact</p>
+            <h2 class="section-title reveal reveal-delay-1">Me <span>Contacter</span></h2>
+            <div class="divider reveal reveal-delay-2"></div>
+
+            <div class="contact-grid">
+                <div class="reveal reveal-delay-2">
+                    <h3 class="contact-info-title">Échanger autour de mon profil</h3>
+                    <p class="contact-info-desc">
+                        Disponible pour échanger avec les membres du jury, les recruteurs ou les équipes techniques au
+                        sujet de mon parcours en BTS SIO SISR, de mes stages ou d'une future opportunité en
+                        administration systèmes, réseaux et cybersécurité.
+                    </p>
+
+                    <div class="contact-links">
+                        <a href="mailto:oumarisid@gmail.com" class="contact-link">
+                            <span class="contact-link-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                                </svg>
+                            </span>
+                            <div>
+                                <div class="contact-link-text">oumarisid@gmail.com</div>
+                                <div class="contact-link-label">Email professionnel / personnel</div>
+                            </div>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/junior-isid-ngokana-71b3b43a2" target="_blank"
+                            rel="noopener noreferrer" class="contact-link">
+                            <span class="contact-link-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                    <rect x="2" y="9" width="4" height="12" />
+                                    <circle cx="4" cy="4" r="2" />
+                                </svg>
+                            </span>
+                            <div>
+                                <div class="contact-link-text">Junior NGOKANA</div>
+                                <div class="contact-link-label">Profil LinkedIn</div>
+                            </div>
+                        </a>
+
+                        <a href="https://github.com/ghostinlan" target="_blank" rel="noopener noreferrer"
+                            class="contact-link">
+                            <span class="contact-link-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                                </svg>
+                            </span>
+                            <div>
+                                <div class="contact-link-text">github.com/ghostinlan</div>
+                                <div class="contact-link-label">GitHub — dépôts techniques</div>
+                            </div>
+                        </a>
+
+                        <a href="Curriculum Vitae.pdf" download="CV_Junior_NGOKANA.pdf" class="contact-link">
+                            <span class="contact-link-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                    <path d="M12 18v-6M9 15l3 3 3-3" />
+                                </svg>
+                            </span>
+                            <div>
+                                <div class="contact-link-text">Curriculum Vitae (PDF)</div>
+                                <div class="contact-link-label">[À COMPLÉTER : vérifier le fichier Curriculum Vitae.pdf]
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <form class="contact-form reveal reveal-delay-3" id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="contactName">Nom *</label>
+                        <input class="form-input" type="text" id="contactName" name="name"
+                            placeholder="Votre nom ou entreprise" autocomplete="name" required />
+                        <span class="field-error" id="errorName" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="contactEmail">Email *</label>
+                        <input class="form-input" type="email" id="contactEmail" name="email"
+                            placeholder="nom@entreprise.fr" autocomplete="email" required />
+                        <span class="field-error" id="errorEmail" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="contactPhone">Téléphone (optionnel)</label>
+                        <input class="form-input" type="tel" id="contactPhone" name="phone" placeholder="06 12 34 56 78"
+                            autocomplete="tel" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="contactMsg">Message *</label>
+                        <textarea class="form-textarea" id="contactMsg" name="message" placeholder="Votre message..."
+                            required></textarea>
+                        <span class="field-error" id="errorMsg" role="alert"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-solid btn-full" id="contactSubmitBtn">
+                        <span>Envoyer le message</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+                    <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modale plein écran détaillée de projet -->
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <div class="modal modal-fullscreen" id="modalContent">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-category" id="modalCategory">Projet principal</span>
+                    <h2 class="modal-title" id="modalTitle">Projet</h2>
+                </div>
+                <button type="button" class="modal-close" id="modalClose" aria-label="Fermer la fiche projet">✕</button>
+            </div>
+            <nav class="modal-tabs" id="modalTabs" aria-label="Navigation interne du projet"></nav>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Lightbox agrandissable pour schéma réseau et captures -->
+    <div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption"
+        hidden>
+        <div class="lightbox-dialog">
+            <div class="lightbox-header">
+                <span class="lightbox-title" id="lightboxCaption">Aperçu agrandi</span>
+                <button type="button" class="modal-close" id="lightboxClose"
+                    aria-label="Fermer l'aperçu agrandi">✕</button>
+            </div>
+            <div class="lightbox-content" id="lightboxContent"></div>
+        </div>
+    </div>
+
+    <!-- Bouton retour en haut -->
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Retour en haut de page" title="Retour en haut">
+        ↑
+    </button>
+
+    <footer>
+        <p>© <span id="footerYear">2026</span> — <span>Junior NGOKANA</span> · BTS SIO SISR · CFA Ingetis Paris ·
+            root@portfolio:~$ <span>exit</span></p>
+    </footer>
+
+    <!-- Données puis logique applicative -->
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+</body>
+
+</html>
